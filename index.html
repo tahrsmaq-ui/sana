@@ -91,7 +91,7 @@
             position: relative;
             z-index: 2;
             width: 92%;
-            max-width: 490px;
+            max-width: 500px;
             text-align: center;
         }
 
@@ -137,10 +137,21 @@
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--glass-border);
             border-radius: 26px;
-            padding: 32px 26px 36px;
+            padding: 30px 24px 34px;
             box-shadow: 0 25px 55px rgba(0, 0, 0, 0.55);
             position: relative;
             overflow: hidden;
+            max-height: 82vh;
+            overflow-y: auto;
+        }
+
+        .single-card::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .single-card::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.22);
+            border-radius: 10px;
         }
 
         .single-card.active {
@@ -159,33 +170,33 @@
             }
         }
 
-        /* واجهات مستقلة لكل بطاقة من الخمس */
         .card-style-1 {
-            background: linear-gradient(155deg, rgba(56, 132, 255, 0.16), rgba(15, 25, 45, 0.78));
+            background: linear-gradient(155deg, rgba(56, 132, 255, 0.16), rgba(15, 25, 45, 0.82));
             border-color: rgba(110, 175, 255, 0.32);
             box-shadow: 0 22px 50px rgba(10, 25, 60, 0.65);
         }
 
         .card-style-2 {
-            background: linear-gradient(155deg, rgba(255, 64, 129, 0.18), rgba(42, 14, 30, 0.8));
+            background: linear-gradient(155deg, rgba(255, 64, 129, 0.18), rgba(42, 14, 30, 0.82));
             border-color: rgba(255, 118, 165, 0.35);
             box-shadow: 0 22px 50px rgba(65, 12, 38, 0.65);
         }
 
         .card-style-3 {
-            background: linear-gradient(155deg, rgba(168, 85, 247, 0.18), rgba(26, 12, 46, 0.82));
+            background: linear-gradient(155deg, rgba(168, 85, 247, 0.18), rgba(26, 12, 46, 0.84));
             border-color: rgba(196, 138, 255, 0.35);
             box-shadow: 0 22px 50px rgba(42, 14, 72, 0.65);
         }
 
+        /* واجهة مخصصة للبطاقة الطويلة */
         .card-style-4 {
-            background: linear-gradient(155deg, rgba(251, 191, 36, 0.16), rgba(38, 25, 11, 0.82));
-            border-color: rgba(253, 211, 77, 0.36);
-            box-shadow: 0 22px 50px rgba(65, 40, 10, 0.65);
+            background: linear-gradient(155deg, rgba(251, 191, 36, 0.16), rgba(255, 42, 109, 0.08), rgba(34, 21, 11, 0.88));
+            border-color: rgba(253, 211, 77, 0.4);
+            box-shadow: 0 24px 55px rgba(65, 36, 10, 0.72);
         }
 
         .card-style-5 {
-            background: linear-gradient(155deg, rgba(255, 42, 109, 0.22), rgba(255, 215, 0, 0.09), rgba(24, 12, 32, 0.85));
+            background: linear-gradient(155deg, rgba(255, 42, 109, 0.22), rgba(255, 215, 0, 0.09), rgba(24, 12, 32, 0.86));
             border-color: rgba(255, 215, 0, 0.45);
             box-shadow: 0 25px 60px rgba(90, 15, 50, 0.7);
         }
@@ -204,14 +215,27 @@
 
         .poetic-text {
             font-family: 'Amiri', serif;
-            font-size: 1.62rem;
+            font-size: 1.55rem;
             line-height: 1.85;
             color: #fff;
-            margin-bottom: 28px;
-            min-height: 120px;
+            margin-bottom: 26px;
+            min-height: 110px;
             display: flex;
             align-items: center;
             justify-content: center;
+            white-space: pre-line;
+            text-align: center;
+        }
+
+        /* تنسيق خاص لنص البطاقة الطويلة */
+        .poetic-text.long-confession {
+            font-size: 1.24rem;
+            line-height: 1.95;
+            text-align: right;
+            align-items: flex-start;
+            justify-content: flex-start;
+            min-height: 220px;
+            padding: 4px 6px;
         }
 
         .btn-next {
@@ -264,7 +288,7 @@
             display: flex;
             justify-content: center;
             gap: 8px;
-            margin-top: 22px;
+            margin-top: 20px;
         }
 
         .dot {
@@ -350,19 +374,19 @@
         <div class="single-card card-style-3" id="card-2">
             <span class="card-badge">البطاقة 3 من 5 • سر القلب</span>
             <div class="poetic-text" id="text-2"></div>
-            <button class="btn-next" onclick="goToCard(3)">البطاقة الرابعة 🌙</button>
+            <button class="btn-next" onclick="goToCard(3)">بطاقة الاعتراف الطويل 🕯️</button>
         </div>
 
-        <!-- البطاقة 4 -->
+        <!-- البطاقة 4 (الاعتراف الطويل المفصل) -->
         <div class="single-card card-style-4" id="card-3">
-            <span class="card-badge">البطاقة 4 من 5 • لحظة الصدق</span>
-            <div class="poetic-text" id="text-3"></div>
+            <span class="card-badge">البطاقة 4 من 5 • كل ما لم أستطع قوله</span>
+            <div class="poetic-text long-confession" id="text-3"></div>
             <button class="btn-next" onclick="goToCard(4)">البطاقة الأخيرة ⭐</button>
         </div>
 
-        <!-- البطاقة 5 (الاعتراف والسؤال) -->
+        <!-- البطاقة 5 (الذروة والسؤال) -->
         <div class="single-card card-style-5" id="card-4">
-            <span class="card-badge">البطاقة 5 من 5 • الاعتراف</span>
+            <span class="card-badge">البطاقة 5 من 5 • لحظة الحقيقة</span>
             <div class="poetic-text" id="text-4"></div>
             <div class="decision-buttons">
                 <button class="btn-next" onclick="acceptConfession()">نعم، وأنا أيضاً ❤️</button>
@@ -398,19 +422,22 @@
             day: 'numeric'
         });
 
-    // نصوص البطاقات الخمس (يمكنك تعديلها وإضافة نصك الخاص هنا)
+    // نصوص البطاقات الخمس (البطاقة رقم 3 في الفهرس هي البطاقة الرابعة الطويلة)
     const cardTexts = [
         "في عالمٍ مزدحم بالتفاصيل العابرة... كنتِ أنتِ الاستثناء الوحيد الذي لفت انتباهي.",
         "لم أكن أخطط لهذا الشعور، لكن حضوركِ جعل كل ما قبلكِ يبدو عادياً جداً.",
         "كل حديث معكِ، وكل تفصيلة صغيرة فيكِ، كانت تسرق قلبي بهدوء دون أن أشعر.",
-        "حاولت كثيراً أن أحتفظ بهذا السر لنفسي... لكن القلب حين يحب بصدق لا يجيد الصمت.",
+        `أريد أن أكون صادقاً معكِ بعيداً عن أي كلمات مكررة أو مجاملة عابرة. منذ أن دخلتِ يومي وتفاصيله، تغيّر الكثير في داخلي دون أن أستأذن أو أستعد. صرتِ أول ما يخطر ببالي حين يهدأ اليوم، وآخر ما أفكر فيه قبل أن أنام.
+
+الشيء الذي يشدني إليكِ ليس مجرد إعجاب عابر يمرّ مع الوقت، بل شعور عميق بأنكِ مختلفة؛ في حضوركِ، في طريقة كلامكِ، وفي الأثر الذي تتركينه حتى في أبسط اللحظات. حاولت أن أخفي هذا الأمر أو أتعامل معه وكأنه عادي، لكن الصدق حين يكبر داخل الإنسان يصبح أثقل من أن يُخبّأ.
+
+أنا معجب بكِ بصدق وعمق، وأتمنى أن يكون لي مكان حقيقي قريب منكِ، أشارككِ فيه تفاصيلكِ وأكون سنداً ورفيقاً يليق بقلبكِ.`,
         "أنا معجب بكِ جداً... وأريد أن أكون الأقرب لقلبكِ. هل تمنحينني هذه الفرصة؟"
     ];
 
     const totalCards = cardTexts.length;
     const typedCards = new Set();
 
-    // إنشاء نقاط التقدم للبطاقات الخمس
     const dotsContainer = document.getElementById('dotsContainer');
     cardTexts.forEach((_, idx) => {
         const dot = document.createElement('div');
@@ -448,11 +475,15 @@
         target.innerHTML = "";
         let i = 0;
 
+        // سرعة أسرع قليلاً للبطاقة الطويلة كي لا يطول انتظار القارئة
+        const speed = index === 3 ? 14 : 30;
+
         function step() {
             if (i < text.length) {
-                target.innerHTML += text.charAt(i);
+                const ch = text.charAt(i);
+                target.innerHTML += ch === "\n" ? "<br>" : ch;
                 i++;
-                typingTimer = setTimeout(step, 32);
+                typingTimer = setTimeout(step, speed);
             } else {
                 typedCards.add(index);
             }
@@ -478,6 +509,7 @@
 
         const nextEl = document.getElementById(`card-${index}`);
         nextEl.classList.add('active');
+        nextEl.scrollTop = 0;
         applyCardTheme(index);
 
         if (!typedCards.has(index)) {
